@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You ❤️</title>
+    <!-- Tailwind CSS for layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for romantic elegance & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Romantic Theme Animations */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 40%, #fecdd3 80%, #fdf2f8 100%);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-serif-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glassmorphism Card Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 25px 50px -12px rgba(225, 29, 72, 0.18), 
+                        0 0 30px rgba(251, 191, 36, 0.15);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+        }
+
+        /* Ambient Glowing Orbs in Background */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: 0;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.15); }
+        }
+
+        /* Background Floating Hearts Animation */
+        .floating-heart {
+            position: absolute;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Heartbeat Pulse for the Main Ring/Heart Icon */
+        .heartbeat {
+            animation: heartbeat 1.8s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+            60% { transform: scale(1); }
+        }
+
+        /* Smooth Dodge Transition for the 'No' Button */
+        #noBtn {
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease;
+            touch-action: none;
+        }
+
+        /* Celebratory Burst Particle */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: burstOut 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Reveal Animation for Soulmate Screen */
+        .fade-scale-in {
+            animation: fadeScaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeScaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center p-4 relative">
+
+    <!-- Decorative Ambient Gold & Rose Glows -->
+    <div class="ambient-orb w-72 h-72 bg-rose-300/40 top-10 left-10"></div>
+    <div class="ambient-orb w-96 h-96 bg-amber-200/40 bottom-10 right-10" style="animation-delay: -5s;"></div>
+    <div class="ambient-orb w-64 h-64 bg-pink-300/30 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -2s;"></div>
+
+    <!-- Container for Floating Background Hearts -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main Proposal Glassmorphism Card -->
+    <main id="proposalCard" class="glass-card relative z-10 w-full max-w-lg rounded-3xl p-8 sm:p-12 text-center mx-auto">
+        
+        <!-- State 1: The Proposal Question -->
+        <div id="questionState" class="transition-all duration-500">
+            <!-- Elegant Gold & Rose Heart Emblem -->
+            <div class="mx-auto mb-6 w-20 h-20 rounded-full bg-gradient-to-tr from-rose-100 to-amber-50 border border-amber-200/80 shadow-inner flex items-center justify-center heartbeat">
+                <svg class="w-10 h-10 text-rose-500 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <!-- Romantic Subtitle -->
+            <p class="uppercase tracking-[0.25em] text-xs font-semibold text-amber-600 mb-3">
+                Forever & Always
+            </p>
+
+            <!-- Romantic Quote -->
+            <blockquote class="font-serif-romantic italic text-xl sm:text-2xl text-rose-950/90 leading-relaxed mb-6">
+                “In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.”
+            </blockquote>
+
+            <!-- Decorative Gold Divider -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="h-px w-12 bg-gradient-to-r from-transparent to-amber-400"></span>
+                <span class="text-amber-500 text-sm">✦</span>
+                <span class="h-px w-12 bg-gradient-to-l from-transparent to-amber-400"></span>
+            </div>
+
+            <!-- The Big Question -->
+            <h1 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-rose-600 mb-8 tracking-tight">
+                Will you marry me?
+            </h1>
+
+            <!-- Interactive Buttons Container -->
+            <div id="buttonWrapper" class="flex flex-wrap items-center justify-center gap-4 min-h-[56px]">
+                <!-- YES Button -->
+                <button id="yesBtn" 
+                        class="px-9 py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white font-semibold text-lg shadow-lg shadow-rose-500/30 hover:shadow-xl hover:shadow-rose-500/40 hover:scale-105 active:scale-95 transition-all duration-300 border border-rose-300/40 cursor-pointer z-20">
+                    Yes, I will! 💖
+                </button>
+
+                <!-- NO Button (Playfully Dodges) -->
+                <button id="noBtn" 
+                        class="px-8 py-3.5 rounded-full bg-white/80 hover:bg-white text-rose-900/70 font-medium text-lg border border-rose-200 shadow-sm cursor-pointer z-30">
+                    No
+                </button>
+            </div>
+
+            <!-- Subtle Playful Hint when she tries to click No -->
+            <p id="playfulHint" class="text-xs text-rose-500/80 mt-5 h-4 font-medium transition-opacity duration-300 opacity-0">
+                Nice try! My heart won't take no for an answer 😉
+            </p>
+        </div>
+
+        <!-- State 2: Celebratory Soulmate Reveal (Hidden Initially) -->
+        <div id="celebrationState" class="hidden">
+            <!-- Sparkling Double Hearts Emblem -->
+            <div class="mx-auto mb-6 w-24 h-24 rounded-full bg-gradient-to-tr from-amber-100 via-rose-100 to-pink-100 border-2 border-amber-300 shadow-lg flex items-center justify-center heartbeat">
+                <span class="text-5xl">💍</span>
+            </div>
+
+            <p class="uppercase tracking-[0.25em] text-xs font-semibold text-amber-600 mb-2">
+                She Said Yes!
+            </p>
+
+            <!-- Main Requested Message -->
+            <h2 class="font-serif-romantic text-3xl sm:text-5xl font-bold bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent mb-5 py-1">
+                You are my soulmate
+            </h2>
+
+            <!-- Decorative Gold Divider -->
+            <div class="flex items-center justify-center gap-3 mb-5">
+                <span class="h-px w-16 bg-gradient-to-r from-transparent to-amber-400"></span>
+                <span class="text-rose-500 text-base">♥</span>
+                <span class="h-px w-16 bg-gradient-to-l from-transparent to-amber-400"></span>
+            </div>
+
+            <!-- Warm Celebratory Message -->
+            <p class="text-rose-950/85 text-base sm:text-lg leading-relaxed mb-6 font-normal">
+                From this moment on, every tomorrow is brighter because I get to spend it with you. Thank you for making me the happiest person alive. Here is to our forever! ✨
+            </p>
+
+            <!-- Romantic Signature Badge -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-rose-50/90 border border-rose-200/80 text-rose-700 text-sm font-medium shadow-sm">
+                <span>Forever Yours</span>
+                <span>❤️</span>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        /**
+         * Romantic Marriage Proposal Interactive Logic
+         * Handles floating hearts, the playful escaping "No" button,
+         * and the celebratory "Yes" reveal with heart/confetti bursts.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const heartsContainer = document.getElementById('hearts-container');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const questionState = document.getElementById('questionState');
+            const celebrationState = document.getElementById('celebrationState');
+            const playfulHint = document.getElementById('playfulHint');
+
+            let dodgeCount = 0;
+            let isDodging = false;
+
+            const playfulMessages = [
+                "Nice try! My heart won't take no for an answer 😉",
+                "Oops, too slow! Try the pink button instead 💖",
+                "Are you sure? Look how shiny the 'Yes' button is! ✨",
+                "Error 404: 'No' not found in our love story! 💕",
+                "You can't catch me! Just say Yes already 🥰"
+            ];
+
+            /**
+             * 1. Ambient Floating Hearts Generator
+             */
+            const heartSymbols = ['❤️', '💖', '💕', '💗', '🌸', '✨'];
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Randomize horizontal position, size, and float duration
+                const leftPos = Math.random() * 100;
+                const size = Math.random() * 18 + 14; // 14px to 32px
+                const duration = Math.random() * 6 + 6; // 6s to 12s
+
+                heart.style.left = `${leftPos}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+
+                heartsContainer.appendChild(heart);
+
+                // Clean up element after animation finishes
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+
+            // Spawn initial batch of hearts and continue at a gentle pace
+            for (let i = 0; i < 12; i++) {
+                setTimeout(createFloatingHeart, i * 400);
+            }
+            setInterval(createFloatingHeart, 750);
+
+            /**
+             * 2. Playful Dodging "No" Button Logic
+             * Moves the button to a safe random coordinate within the viewport
+             */
+            function moveNoButton(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                // Switch to fixed positioning on first dodge so it can roam the whole screen freely
+                if (!isDodging) {
+                    const rect = noBtn.getBoundingClientRect();
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = `${rect.left}px`;
+                    noBtn.style.top = `${rect.top}px`;
+                    // Move button to body so card backdrop-filter doesn't trap fixed positioning
+                    document.body.appendChild(noBtn);
+                    isDodging = true;
+                }
+
+                // Calculate safe viewport boundaries with generous padding
+                const padding = 24;
+                const btnWidth = noBtn.offsetWidth || 100;
+                const btnHeight = noBtn.offsetHeight || 48;
+
+                const maxX = window.innerWidth - btnWidth - padding;
+                const maxY = window.innerHeight - btnHeight - padding;
+
+                // Ensure minimum bounds in case of very small viewports
+                const safeMaxX = Math.max(padding, maxX);
+                const safeMaxY = Math.max(padding, maxY);
+
+                let newX, newY;
+                const currentRect = noBtn.getBoundingClientRect();
+
+                // Generate a new position at least 100px away from current position
+                let attempts = 0;
+                do {
+                    newX = Math.floor(Math.random() * (safeMaxX - padding)) + padding;
+                    newY = Math.floor(Math.random() * (safeMaxY - padding)) + padding;
+                    attempts++;
+                } while (
+                    Math.hypot(newX - currentRect.left, newY - currentRect.top) < 110 && 
+                    attempts < 15
+                );
+
+                // Apply new coordinates and a slight playful tilt
+                const randomTilt = (Math.random() - 0.5) * 16;
+                noBtn.style.left = `${newX}px`;
+                noBtn.style.top = `${newY}px`;
+                noBtn.style.transform = `rotate(${randomTilt}deg)`;
+
+                // Show and update playful hint text
+                playfulHint.style.opacity = '1';
+                playfulHint.innerText = playfulMessages[dodgeCount % playfulMessages.length];
+                dodgeCount++;
+            }
+
+            // Trigger dodge on hover (desktop), touchstart (mobile), and click attempts
+            noBtn.addEventListener('mouseenter', moveNoButton);
+            noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+            noBtn.addEventListener('click', moveNoButton);
+
+            // Keep the dodging button inside viewport if window is resized
+            window.addEventListener('resize', () => {
+                if (isDodging && noBtn.style.display !== 'none') {
+                    moveNoButton();
+                }
+            });
+
+            /**
+             * 3. Celebratory Heart & Confetti Burst Effect
+             */
+            function triggerCelebrationBurst() {
+                const burstItems = ['❤️', '💖', '💍', '✨', '🌸', '💕', '🥂', '💛'];
+                const particleCount = 75;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('burst-particle');
+                    particle.innerText = burstItems[Math.floor(Math.random() * burstItems.length)];
+
+                    // Start near center of screen
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+
+                    // Random radial explosion trajectory
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 120 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * 0.45);
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity - 60; // slight upward bias
+                    const rot = (Math.random() - 0.5) * 720;
+                    const size = Math.random() * 18 + 16;
+
+                    particle.style.left = `${startX}px`;
+                    particle.style.top = `${startY}px`;
+                    particle.style.fontSize = `${size}px`;
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    particle.style.setProperty('--rot', `${rot}deg`);
+
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 1650);
+                }
+            }
+
+            /**
+             * 4. Handle "Yes" Button Click
+             */
+            yesBtn.addEventListener('click', () => {
+                // Hide the dodging 'No' button immediately
+                noBtn.style.display = 'none';
+
+                // Fire multiple waves of celebratory hearts & sparkles
+                triggerCelebrationBurst();
+                setTimeout(triggerCelebrationBurst, 350);
+                setTimeout(triggerCelebrationBurst, 700);
+
+                // Smoothly transition card content to "You are my soulmate"
+                questionState.style.opacity = '0';
+                questionState.style.transform = 'scale(0.95)';
+
+                setTimeout(() => {
+                    questionState.classList.add('hidden');
+                    celebrationState.classList.remove('hidden');
+                    celebrationState.classList.add('fade-scale-in');
+                }, 300);
+
+                // Speed up background floating hearts for a festive atmosphere
+                setInterval(createFloatingHeart, 300);
+            });
+        });
+    </script>
+</body>
+</html>
